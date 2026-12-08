@@ -1,0 +1,9 @@
+%start S
+# Standard grammar that is LR(1) but not LALR(1).  The two contexts of the
+# 'c' item require different reductions (A -> c versus B -> c); merging the
+# LR(0) cores in LALR(1) combines those lookahead sets and creates a
+# reduce/reduce conflict.
+
+S : a A d | b A e | a B e | b B d
+A : c
+B : c

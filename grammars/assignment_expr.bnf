@@ -1,0 +1,10 @@
+%start S
+# The classic grammar used by Aho and Ullman to show that SLR(1) is strictly
+# weaker than canonical LR(1).  The state containing [S -> L . = R] and
+# [R -> L .] has a shift/reduce conflict under SLR(1), because '=' is in
+# FOLLOW(R).  Canonical LR(1) attaches lookahead '$' to R -> L in that state,
+# so the conflict disappears.
+
+S : L = R | R
+L : * R | id
+R : L

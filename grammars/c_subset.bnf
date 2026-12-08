@@ -1,0 +1,22 @@
+%start Program
+# A small but realistic imperative language.  Braces are mandatory around
+# if/while bodies, which removes the dangling-else ambiguity and keeps the
+# grammar suitable for SLR(1) table construction.
+
+Program      : StmtList
+StmtList     : StmtList Stmt | %empty
+Stmt         : Decl ; | Assign ; | IfStmt | WhileStmt | PrintStmt ; | Block
+
+Decl         : int id
+Assign       : id = Expr
+IfStmt       : if ( Expr ) Block ElseOpt
+ElseOpt      : else Block | %empty
+WhileStmt    : while ( Expr ) Block
+PrintStmt    : print ( Expr )
+Block        : { StmtList }
+
+Expr         : Expr == Rel | Expr != Rel | Rel
+Rel          : Rel < Add | Rel > Add | Rel <= Add | Rel >= Add | Add
+Add          : Add + Term | Add - Term | Term
+Term         : Term * Factor | Term / Factor | Factor
+Factor       : ( Expr ) | id | num
